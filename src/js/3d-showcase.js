@@ -39,7 +39,7 @@ export function initShowcase() {
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(0xddd7cc, 1); // matches placeholder tone
+  renderer.setClearColor(0xb8aea8, 1); // matches bedrock viewer stage
 
   // -------------------- Scene / Camera --------------------
   const scene = new THREE.Scene();
@@ -78,7 +78,7 @@ export function initShowcase() {
   // Subtle ground plane for orientation (simple, not decorative artwork)
   const groundGeo = new THREE.PlaneGeometry(20, 20);
   const groundMat = new THREE.MeshBasicMaterial({
-    color: 0xcfc8bb,
+    color: 0xa89e98,
     transparent: true,
     opacity: 0.35,
   });
@@ -88,7 +88,7 @@ export function initShowcase() {
   ground.visible = false;
   scene.add(ground);
 
-  const grid = new THREE.GridHelper(10, 10, 0xb8b1a3, 0xcac3b6);
+  const grid = new THREE.GridHelper(10, 10, 0x9a908a, 0xaca29c);
   grid.material.transparent = true;
   grid.material.opacity = 0.35;
   grid.visible = false;
