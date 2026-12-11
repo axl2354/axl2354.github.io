@@ -4,13 +4,13 @@
    ============================================ */
 
 :root {
-  /* Earth palette (richer, more pigmented) */
+  /* Earth palette (warm surface -> cool core) */
   --moss-sage: #9DBB76;
   --golden-sand: #D6AD78;
   --terracotta: #C77F5D;
-  --muted-rose: #B87578;
-  --heather: #92718C;
-  --dark-umber: #55443D;
+  --dusty-rose: #A97885;
+  --cool-lavender: #777D9A;
+  --deep-core: #454E63;
   --warm-cream: #F4EBDD;
 
   /* Text */
@@ -521,40 +521,40 @@ input:focus-visible + .toggle__ui {
 /* Set the next-layer color for each transition */
 .layer-transition--surface { --next-layer: #DDB985; } /* into topsoil (golden sand) */
 .layer-transition--topsoil { --next-layer: #CF8A6A; } /* into subsoil (terracotta) */
-.layer-transition--subsoil { --next-layer: #BE7E84; } /* into rock (muted rose) */
-.layer-transition--bedrock { --next-layer: #967590; } /* into deep earth (heather) */
+.layer-transition--subsoil { --next-layer: #B0828B; } /* into rock (cool dusty rose) */
+.layer-transition--bedrock { --next-layer: #7E849D; } /* into deep earth (muted cool lavender) */
 
 /* Section layer backgrounds */
 .layer--topsoil {
   background:
     radial-gradient(ellipse 50% 42% at 85% 12%, rgba(244, 235, 221, 0.55) 0%, rgba(244,235,221,0) 70%),
-    radial-gradient(ellipse 42% 50% at 10% 75%, rgba(199, 127, 93, 0.16) 0%, rgba(199,127,93,0) 70%),
+    radial-gradient(ellipse 42% 50% at 10% 75%, rgba(199, 127, 93, 0.14) 0%, rgba(199,127,93,0) 70%),
     linear-gradient(180deg, #DDB985 0%, #D6AD78 45%, #CCA06C 100%);
   color: #3F3328;
 }
 
 .layer--subsoil {
   background:
-    radial-gradient(ellipse 45% 45% at 18% 20%, rgba(244, 220, 200, 0.22) 0%, rgba(244,220,200,0) 70%),
-    radial-gradient(ellipse 40% 45% at 82% 75%, rgba(146, 113, 140, 0.16) 0%, rgba(146,113,140,0) 70%),
+    radial-gradient(ellipse 45% 45% at 18% 20%, rgba(244, 225, 210, 0.2) 0%, rgba(244,225,210,0) 70%),
+    radial-gradient(ellipse 40% 45% at 82% 75%, rgba(119, 125, 154, 0.1) 0%, rgba(119,125,154,0) 70%),
     linear-gradient(180deg, #CF8A6A 0%, #C77F5D 45%, #BC7356 100%);
   color: #FBF4EE;
 }
 
 .layer--bedrock {
   background:
-    radial-gradient(ellipse 50% 45% at 75% 15%, rgba(232, 198, 196, 0.2) 0%, rgba(232,198,196,0) 70%),
-    radial-gradient(ellipse 42% 50% at 15% 80%, rgba(85, 68, 61, 0.16) 0%, rgba(85,68,61,0) 70%),
-    linear-gradient(180deg, #BE7E84 0%, #B87578 45%, #A96970 100%);
-  color: #FBF4F2;
+    radial-gradient(ellipse 50% 45% at 75% 15%, rgba(232, 214, 220, 0.18) 0%, rgba(232,214,220,0) 70%),
+    radial-gradient(ellipse 42% 50% at 15% 80%, rgba(69, 78, 99, 0.14) 0%, rgba(69,78,99,0) 70%),
+    linear-gradient(180deg, #B0828B 0%, #A97885 45%, #9A6C7A 100%);
+  color: #FBF4F5;
 }
 
 .layer--deep {
   background:
-    radial-gradient(ellipse 45% 40% at 20% 15%, rgba(214, 173, 120, 0.12) 0%, rgba(214,173,120,0) 70%),
-    radial-gradient(ellipse 55% 55% at 80% 80%, rgba(85, 68, 61, 0.42) 0%, rgba(85,68,61,0) 72%),
-    linear-gradient(180deg, #967590 0%, #92718C 42%, #7A5E73 100%);
-  color: #FBF5F2;
+    radial-gradient(ellipse 45% 40% at 20% 15%, rgba(214, 173, 120, 0.08) 0%, rgba(214,173,120,0) 70%),
+    radial-gradient(ellipse 55% 55% at 80% 80%, rgba(69, 78, 99, 0.4) 0%, rgba(69,78,99,0) 72%),
+    linear-gradient(180deg, #7E849D 0%, #777D9A 42%, #656D8A 100%);
+  color: #F6F3F4;
 }
 /* ---------- Placeholders ---------- */
 .placeholder {
@@ -723,15 +723,15 @@ input:focus-visible + .toggle__ui {
 .layer--subsoil .section-title,
 .layer--bedrock .section-title,
 .layer--deep .section-title { color: #FBF4EE; }
-.layer--subsoil .section-title__serif,
-.layer--bedrock .section-title__serif,
-.layer--deep .section-title__serif { color: #F3DFC9; }
+.layer--subsoil .section-title__serif { color: #F6DEC8; }
+.layer--bedrock .section-title__serif { color: #F0DCE3; }
+.layer--deep .section-title__serif { color: #E2DDEC; }
 .layer--subsoil .eyebrow,
 .layer--bedrock .eyebrow,
 .layer--deep .eyebrow { color: #F6E7DA; }
-.layer--subsoil .eyebrow__line,
-.layer--bedrock .eyebrow__line,
-.layer--deep .eyebrow__line { background: #F0D6C2; }
+.layer--subsoil .eyebrow__line { background: #F2DCC8; }
+.layer--bedrock .eyebrow__line { background: #ECD6DD; }
+.layer--deep .eyebrow__line { background: #DCD7E8; }
 .layer--subsoil .section-header__note,
 .layer--bedrock .section-header__note,
 .layer--deep .section-header__note,
@@ -1170,7 +1170,7 @@ input:focus-visible + .toggle__ui {
   width: 100%;
   aspect-ratio: 4 / 3;
   min-height: 420px;
-  background: #D6C2BE;
+  background: #D3C6CA;
   overflow: hidden;
 }
 .viewer-canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
@@ -1183,8 +1183,8 @@ input:focus-visible + .toggle__ui {
   justify-content: center;
   padding: 28px;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(244, 235, 221, 0.4), rgba(244,235,221,0) 70%),
-    linear-gradient(180deg, #DECBC8 0%, #CDB3B2 100%);
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(244, 235, 221, 0.35), rgba(244,235,221,0) 70%),
+    linear-gradient(180deg, #DDD1D5 0%, #CBBBC2 100%);
   z-index: 2;
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
@@ -1440,7 +1440,7 @@ input:focus-visible + .toggle__ui {
   font-family: var(--display);
   font-weight: 800;
 }
-.contact-big .serif-italic { color: #E7CDBA; }
+.contact-big .serif-italic { color: #E6D7E2; }
 
 .contact-links {
   border-top: 1px solid rgba(243, 238, 232, 0.18);
@@ -1469,7 +1469,7 @@ input:focus-visible + .toggle__ui {
   transition: color var(--transition);
   word-break: break-word;
 }
-.contact-link:hover { color: #F0D6C2; }
+.contact-link:hover { color: #E8DCEB; }
 .contact-link__arrow {
   font-size: 0.85em;
   color: #DCC2AF;
@@ -1486,8 +1486,8 @@ input:focus-visible + .toggle__ui {
 /* ---------- Footer ---------- */
 .site-footer {
   padding: 28px 0 40px;
-  background: #55443D;
-  color: #F0E6DD;
+  background: #454E63;
+  color: #ECEAEF;
 }
 .footer-inner {
   max-width: calc(var(--max) + (var(--pad-x) * 2));
