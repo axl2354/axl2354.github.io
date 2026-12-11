@@ -1425,6 +1425,9 @@ input:focus-visible + .toggle__ui {
 }
 
 /* ---------- Contact (Deep Earth) ---------- */
+.section--contact {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
