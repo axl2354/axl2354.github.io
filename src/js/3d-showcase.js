@@ -1,169 +1,125 @@
+
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-/**
- * 3D Showcase viewer
- * -------------------------------------------------
- * HOW TO ADD A DEFAULT MODEL:
- * 1. Put your .glb or .gltf file in /public/models/
- * 2. Set MODEL_PATH below, for example:
- *    const MODEL_PATH = './models/my-model.glb';
- * 3. Reload the site.
- *
- * You can also use the "Load Model" button on the page to preview a local file.
- */
+let activeViewer = null;
 
-// Set this to a local model path to load it automatically (or leave '' to show the placeholder).
-const MODEL_PATH = '';
+function disposeObject(object) {
+  if (!object) return;
 
-export function initShowcase() {
-  const canvas = document.getElementById('viewer-canvas');
-  const stage = document.getElementById('viewer-stage');
-  const overlay = document.getElementById('viewer-overlay');
-  const loadingEl = document.getElementById('viewer-loading');
-  const percentEl = document.getElementById('viewer-percent');
-  const statusEl = document.getElementById('viewer-status');
-  const filenameEl = document.getElementById('viewer-filename');
-  const fileInput = document.getElementById('model-file-input');
-  const resetBtn = document.getElementById('viewer-reset');
-  const autoRotateInput = document.getElementById('viewer-autorotate');
+  object.traverse((child) => {
+    if (!child.isMesh) return;
 
-  if (!canvas || !stage) return;
+    child.geometry?.dispose();
 
-  // -------------------- Renderer --------------------
+    const materials = Array.isArray(child.material)
+      ? child.material
+      : [child.material];
+
+    materials.forEach((material) => {
+      if (!material) return;
+
+      Object.values(material).forEach((value) => {
+        if (value && value.isTexture) value.dispose();
+      });
+
+      material.dispose();
+    });
+  });
+}
+
+function createViewer(host, modelSrc) {
+  host.innerHTML = `
+    <div class="portfolio-3d-viewer">
+      <div class="portfolio-3d-toolbar">
+        <span class="portfolio-3d-status">LOADING MODEL...</span>
+
+        <div class="portfolio-3d-controls">
+          <label>
+            <input type="checkbox" class="portfolio-3d-auto" checked>
+            Auto rotate
+          </label>
+
+          <button type="button" class="portfolio-3d-reset">
+            Reset view
+          </button>
+        </div>
+      </div>
+
+      <div class="portfolio-3d-stage">
+        <canvas class="portfolio-3d-canvas"></canvas>
+      </div>
+
+      <p class="portfolio-3d-hint">
+        DRAG TO ROTATE / SCROLL TO ZOOM
+      </p>
+    </div>
+  `;
+
+  const stage = host.querySelector('.portfolio-3d-stage');
+  const canvas = host.querySelector('.portfolio-3d-canvas');
+  const status = host.querySelector('.portfolio-3d-status');
+  const autoRotate = host.querySelector('.portfolio-3d-auto');
+  const resetButton = host.querySelector('.portfolio-3d-reset');
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xd3c6ca);
+
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
+  camera.position.set(3, 2, 4);
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
-    alpha: true,
+    alpha: false,
   });
+
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(0xd3c6ca, 1); // matches bedrock viewer stage
 
-  // -------------------- Scene / Camera --------------------
-  const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.set(2.4, 1.6, 2.8);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
+  const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.enablePan = true;
   controls.enableZoom = true;
-  controls.minDistance = 0.5;
-  controls.maxDistance = 20;
-  controls.target.set(0, 0.8, 0);
-  controls.autoRotate = !!(autoRotateInput && autoRotateInput.checked);
-  controls.autoRotateSpeed = 1.0;
-  controls.update();
+  controls.enablePan = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1;
 
-  // -------------------- Lights --------------------
-  const ambient = new THREE.AmbientLight(0xffffff, 0.85);
-  scene.add(ambient);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2);
   keyLight.position.set(4, 6, 4);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xdfe7ff, 0.65);
+  const fillLight = new THREE.DirectionalLight(0xdfe7ff, 0.8);
   fillLight.position.set(-4, 2, 3);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffe6d2, 0.55);
+  const rimLight = new THREE.DirectionalLight(0xffe6d2, 0.7);
   rimLight.position.set(-3, 3, -4);
   scene.add(rimLight);
 
-  // Subtle ground plane for orientation (simple, not decorative artwork)
-  const groundGeo = new THREE.PlaneGeometry(20, 20);
-  const groundMat = new THREE.MeshBasicMaterial({
-    color: 0xbfb2b8,
-    transparent: true,
-    opacity: 0.35,
-  });
-  const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = 0;
-  ground.visible = false;
-  scene.add(ground);
-
-  const grid = new THREE.GridHelper(10, 10, 0xb0a3aa, 0xc4b8be);
-  grid.material.transparent = true;
-  grid.material.opacity = 0.35;
-  grid.visible = false;
-  scene.add(grid);
-
-  // -------------------- State --------------------
   let currentModel = null;
-  let currentObjectUrl = null;
-  let isUserInteracting = false;
-  let autoRotateEnabled = !!(autoRotateInput && autoRotateInput.checked);
   let frameId = null;
+  let observer = null;
+  let disposed = false;
 
-  const defaultCameraPos = camera.position.clone();
-  const defaultTarget = controls.target.clone();
+  let defaultPosition = camera.position.clone();
+  let defaultTarget = controls.target.clone();
 
-  function setStatus(text, mode) {
-    if (!statusEl) return;
-    statusEl.classList.remove('is-ready', 'is-loading', 'is-error');
-    if (mode) statusEl.classList.add(mode);
-    const textEl = statusEl.querySelector('.status-text');
-    if (textEl) textEl.textContent = text;
-  }
+  function resize() {
+    if (disposed) return;
 
-  function showOverlay(show) {
-    if (!overlay) return;
-    overlay.classList.toggle('is-hidden', !show);
-  }
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
 
-  function showLoading(show, percent = 0) {
-    if (!loadingEl) return;
-    loadingEl.classList.toggle('is-visible', show);
-    if (percentEl) percentEl.textContent = `${Math.round(percent)}%`;
-  }
+    if (!width || !height) return;
 
-  function setFilename(name) {
-    if (filenameEl) filenameEl.textContent = name || 'No model loaded';
-  }
+    renderer.setSize(width, height, false);
 
-  function disposeModel(model) {
-    if (!model) return;
-    scene.remove(model);
-    model.traverse((obj) => {
-      if (obj.isMesh) {
-        if (obj.geometry) obj.geometry.dispose();
-        if (Array.isArray(obj.material)) {
-          obj.material.forEach(disposeMaterial);
-        } else if (obj.material) {
-          disposeMaterial(obj.material);
-        }
-      }
-    });
-  }
-
-  function disposeMaterial(material) {
-    if (!material) return;
-    // Dispose common texture maps
-    ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach((key) => {
-      if (material[key] && typeof material[key].dispose === 'function') {
-        material[key].dispose();
-      }
-    });
-    material.dispose();
-  }
-
-  function clearCurrentModel() {
-    if (currentModel) {
-      disposeModel(currentModel);
-      currentModel = null;
-    }
-    if (currentObjectUrl) {
-      URL.revokeObjectURL(currentObjectUrl);
-      currentObjectUrl = null;
-    }
-    ground.visible = false;
-    grid.visible = false;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
   }
 
   function frameModel(model) {
@@ -171,204 +127,159 @@ export function initShowcase() {
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
 
-    // Guard against empty/invalid bounds
-    if (!isFinite(size.x) || !isFinite(size.y) || !isFinite(size.z) || size.length() === 0) {
-      camera.position.set(2.4, 1.6, 2.8);
-      controls.target.set(0, 0.8, 0);
-      controls.update();
-      return;
+    const maxDimension = Math.max(size.x, size.y, size.z);
+
+    if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
+      throw new Error('Model has invalid dimensions.');
     }
 
-    // Center model on X/Z and sit it on the ground (y=0)
-    model.position.x += -center.x;
-    model.position.z += -center.z;
-    model.position.y += -box.min.y;
+    model.position.x -= center.x;
+    model.position.z -= center.z;
+    model.position.y -= box.min.y;
 
-    // Recompute after reposition
-    const box2 = new THREE.Box3().setFromObject(model);
-    const size2 = box2.getSize(new THREE.Vector3());
-    const center2 = box2.getCenter(new THREE.Vector3());
+    const framedBox = new THREE.Box3().setFromObject(model);
+    const framedSize = framedBox.getSize(new THREE.Vector3());
 
-    const maxDim = Math.max(size2.x, size2.y, size2.z, 0.001);
-    const fov = (camera.fov * Math.PI) / 180;
-    let dist = (maxDim / 2) / Math.tan(fov / 2);
-    dist *= 1.6; // padding
+    const framedCenter = framedBox.getCenter(new THREE.Vector3());
 
-    camera.near = Math.max(0.01, dist / 100);
-    camera.far = Math.max(100, dist * 100);
+    const maxDim = Math.max(
+      framedSize.x,
+      framedSize.y,
+      framedSize.z
+    );
+
+    const distance =
+      (maxDim / 2) /
+      Math.tan((camera.fov * Math.PI) / 360) *
+      1.6;
+
+    camera.near = Math.max(0.01, distance / 100);
+    camera.far = Math.max(100, distance * 100);
     camera.updateProjectionMatrix();
 
-    camera.position.set(dist * 0.8, dist * 0.55, dist * 0.9);
-    controls.target.set(center2.x, size2.y * 0.45, center2.z);
+    camera.position.set(
+      distance * 0.8,
+      distance * 0.55,
+      distance * 0.9
+    );
+
+    controls.target.set(
+      framedCenter.x,
+      framedSize.y * 0.45,
+      framedCenter.z
+    );
+
     controls.minDistance = maxDim * 0.4;
     controls.maxDistance = maxDim * 6;
     controls.update();
 
-    // Save as the "home" view for reset
-    defaultCameraPos.copy(camera.position);
+    defaultPosition.copy(camera.position);
     defaultTarget.copy(controls.target);
-
-    // Place ground slightly below model base
-    ground.position.y = 0;
-    grid.position.y = 0.001;
-    ground.visible = true;
-    grid.visible = true;
   }
 
-  function loadModelFromUrl(url, displayName) {
-    clearCurrentModel();
-    showOverlay(false);
-    showLoading(true, 0);
-    setStatus('LOADING', 'is-loading');
-    setFilename(displayName || 'Loading model...');
+  function animate() {
+    if (disposed) return;
 
-    const loader = new GLTFLoader();
+    frameId = requestAnimationFrame(animate);
 
-    loader.load(
-      url,
-      (gltf) => {
-        currentModel = gltf.scene || (gltf.scenes && gltf.scenes[0]);
-        if (!currentModel) {
-          showLoading(false);
-          showOverlay(true);
-          setStatus('ERROR', 'is-error');
-          setFilename('Invalid model file');
-          return;
-        }
-
-        scene.add(currentModel);
-        frameModel(currentModel);
-
-        showLoading(false);
-        showOverlay(false);
-        setStatus('READY', 'is-ready');
-        setFilename(displayName || 'Model loaded');
-      },
-      (progress) => {
-        if (progress && progress.total) {
-          const pct = (progress.loaded / progress.total) * 100;
-          showLoading(true, pct);
-        } else if (progress && progress.loaded) {
-          // When total is unknown, show a soft indeterminate-ish value
-          const approx = Math.min(95, progress.loaded / 10000);
-          if (percentEl) percentEl.textContent = 'Loading...';
-        }
-      },
-      (error) => {
-        console.error('3D model load error:', error);
-        clearCurrentModel();
-        showLoading(false);
-        showOverlay(true);
-        setStatus('ERROR', 'is-error');
-        setFilename('Could not load model');
-
-        // Show a helpful message in the overlay without destroying the base instructions.
-        if (overlay) {
-          const label = overlay.querySelector('.placeholder__label');
-          const sub = overlay.querySelector('.placeholder__sub');
-          if (label) label.textContent = '3D MODEL VIEWER';
-          if (sub) sub.textContent = 'MODEL COULD NOT BE LOADED';
-        }
-      }
-    );
-  }
-  function resetView() {
-    camera.position.copy(defaultCameraPos);
-    controls.target.copy(defaultTarget);
+    controls.autoRotate = autoRotate.checked;
     controls.update();
-  }
 
-  function resize() {
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
-    if (width === 0 || height === 0) return;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  }
-
-  function render() {
-    frameId = window.requestAnimationFrame(render);
-    // Pause auto-rotation while the user interacts.
-    controls.autoRotate = autoRotateEnabled && !isUserInteracting;
-    controls.update();
     renderer.render(scene, camera);
   }
 
-  // -------------------- Events --------------------
-  controls.addEventListener('start', () => {
-    isUserInteracting = true;
-  });
-  controls.addEventListener('end', () => {
-    isUserInteracting = false;
+  resetButton.addEventListener('click', () => {
+    camera.position.copy(defaultPosition);
+    controls.target.copy(defaultTarget);
+    controls.update();
   });
 
-  if (autoRotateInput) {
-    autoRotateInput.addEventListener('change', () => {
-      autoRotateEnabled = autoRotateInput.checked;
-      controls.autoRotate = autoRotateEnabled && !isUserInteracting;
-    });
-  }
+  autoRotate.addEventListener('change', () => {
+    controls.autoRotate = autoRotate.checked;
+  });
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      resetView();
-    });
-  }
+  const loader = new GLTFLoader();
 
-  if (fileInput) {
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const name = file.name || 'Local model';
-      const ext = name.split('.').pop().toLowerCase();
-      if (!['glb', 'gltf'].includes(ext)) {
-        setStatus('ERROR', 'is-error');
-        setFilename('Unsupported file type');
-        showOverlay(true);
-        const sub = overlay ? overlay.querySelector('.placeholder__sub') : null;
-        if (sub) sub.textContent = 'PLEASE SELECT A .GLB OR .GLTF FILE';
+  loader.load(
+    modelSrc,
+    (gltf) => {
+      if (disposed) {
+        disposeObject(gltf.scene);
         return;
       }
 
-      // Revoke previous object URL before creating a new one
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-        currentObjectUrl = null;
+      currentModel = gltf.scene || gltf.scenes[0];
+
+      if (!currentModel) {
+        status.textContent = 'INVALID MODEL';
+        return;
       }
 
-      currentObjectUrl = URL.createObjectURL(file);
-      loadModelFromUrl(currentObjectUrl, name);
+      scene.add(currentModel);
+      frameModel(currentModel);
 
-      // Allow re-selecting the same file later
-      fileInput.value = '';
-    });
-  }
+      status.textContent = 'MODEL READY';
+      resize();
+    },
+    undefined,
+    (error) => {
+      if (disposed) return;
 
-  // Resize handling
+      console.error('Could not load 3D model:', error);
+      status.textContent = 'FAILED TO LOAD MODEL';
+    }
+  );
+
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => resize());
-    ro.observe(stage);
+    observer = new ResizeObserver(resize);
+    observer.observe(stage);
   } else {
     window.addEventListener('resize', resize);
   }
-  window.addEventListener('orientationchange', () => {
-    window.setTimeout(resize, 100);
+
+  resize();
+  animate();
+
+  return function destroy() {
+    disposed = true;
+
+    if (frameId !== null) {
+      cancelAnimationFrame(frameId);
+    }
+
+    observer?.disconnect();
+
+    if (!observer) {
+      window.removeEventListener('resize', resize);
+    }
+
+    controls.dispose();
+
+    disposeObject(currentModel);
+
+    renderer.dispose();
+    renderer.forceContextLoss();
+  };
+}
+
+export function initShowcase() {
+  document.addEventListener('portfolio:3d-open', (event) => {
+    if (activeViewer) {
+      activeViewer();
+      activeViewer = null;
+    }
+
+    const { host, modelSrc } = event.detail || {};
+
+    if (!host || !modelSrc) return;
+
+    activeViewer = createViewer(host, modelSrc);
   });
 
-  // -------------------- Init --------------------
-  resize();
-  render();
-
-  // Default state: no model loaded
-  if (MODEL_PATH && typeof MODEL_PATH === 'string' && MODEL_PATH.trim()) {
-    loadModelFromUrl(MODEL_PATH, MODEL_PATH.split('/').pop());
-  } else {
-    clearCurrentModel();
-    showOverlay(true);
-    showLoading(false);
-    setStatus('STANDBY', '');
-    setFilename('No model loaded');
-  }
+  document.addEventListener('portfolio:3d-close', () => {
+    if (activeViewer) {
+      activeViewer();
+      activeViewer = null;
+    }
+  });
 }

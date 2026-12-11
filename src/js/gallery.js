@@ -19,66 +19,76 @@ const PROJECTS = [
   {
     id: 'model-01',
     category: 'modeling',
-    title: 'Project Title 01',
+    title: 'Chef Owl',
     description:
-      '[Add a short description of this 3D project. What is it, what was the goal, and what did you focus on?]',
-    software: '[e.g. Blender, Maya, 3ds Max]',
-    type: '[e.g. Prop / Environment / Hard-surface]',
-    year: '[Year]',
-    info: '[Add any extra details: polycount, workflow, render engine, etc.]',
-    cover: {
-      label: '3D MODEL RENDER',
-      aspect: 'portrait',
-      src: '',
-      alt: '3D modeling project placeholder 01',
-    },
-    images: [
-      { label: '3D MODEL RENDER', aspect: 'landscape', src: '', alt: '3D modeling project placeholder 01 - view 1' },
-      { label: '3D MODEL RENDER', aspect: 'landscape', src: '', alt: '3D modeling project placeholder 01 - view 2' },
-    ],
+      'A 3D model of a chef owl character, created as part of a college assignment.',
+    software: 'blender, asesprite',
+    type: 'character',
+    year: '2026',
+    info: 'This model was created as part of a college assignment. I used Blender to create the model and rig it, and Asesprite to create the textures. i made the design myself, with animal crossing as an inspiration. I also made a small animation of the character waving.',
+    // Put your .glb/.gltf in public/models/ and set modelSrc (e.g. './models/my-model.glb')
+    modelSrc: './models/Owl.glb',
+    video: './images/modeling/Owl.mkv',
+    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/Owl.mp4', alt: '3D modeling project of Chef Owl' },
+    images: [],
   },
   {
     id: 'model-02',
     category: 'modeling',
-    title: 'Project Title 02',
+    title: 'Weather Girl Eleanor Forte',
     description:
-      '[Add a short description of this 3D project. Describe the model, materials, or scene.]',
-    software: '[e.g. Blender, Substance Painter]',
-    type: '[e.g. Prop / Asset]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
-    cover: {
-      label: '3D MODEL RENDER',
-      aspect: 'portrait',
-      src: '',
-      alt: '3D modeling project placeholder 02',
-    },
-    images: [
-      { label: '3D MODEL RENDER', aspect: 'landscape', src: '', alt: '3D modeling project placeholder 02 - view 1' },
-    ],
+      'A high poly 3D model of Eleanor Forte, the singer from the song Weather Girl. This model was created as a personal project.',
+    software: 'Blender.',
+    type: 'character',
+    year: '2026',
+    info: 'i made this model as a personal project, i used Blender to make the model it. i based the design from the music video of Weather Girl by Flavor Foley.',
+    modelSrc: './models/Weathergirl2.glb',
+    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/WeatherGirl.png', alt: '3D modeling project of Eleanor Forte' },
+    images: [],
   },
   {
     id: 'model-03',
     category: 'modeling',
-    title: 'Project Title 03',
+    title: 'Low Poly Meursault (Limbus Company)',
     description:
-      '[Add a short description of this 3D project. You can replace this placeholder with real project information later.]',
-    software: '[e.g. Blender]',
-    type: '[e.g. Environment / Scene]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
-    cover: {
-      label: '3D MODEL RENDER',
-      aspect: 'portrait',
-      src: '',
-      alt: '3D modeling project placeholder 03',
-    },
-    images: [
-      { label: '3D MODEL RENDER', aspect: 'landscape', src: '', alt: '3D modeling project placeholder 03 - view 1' },
-      { label: '3D MODEL RENDER', aspect: 'square', src: '', alt: '3D modeling project placeholder 03 - view 2' },
-    ],
+      'My first try in making 3d characters, I made this low poly model of Meursault from Limbus Company.',
+    software: 'Blender, Asesprite.',
+    type: 'Character',
+    year: '2025',
+    info: 'Used crashsune academy for tutorials. i used Asesprite to make the textures and blender to make the model and rig it.',
+    modelSrc: './models/LowPolyMeursault3.glb',
+    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/LowPolyMeursault.png', alt: '3D modeling project of Low Poly Meursault' },
+    images: [],
   },
-
+{
+    id: 'model-04',
+    category: 'modeling',
+    title: 'Isabelle (Animal Crossing)',
+    description:
+      'A 3D model of Isabelle from Animal Crossing, created for a college assignment.',
+    software: 'Blender, Asesprite.',
+    type: 'Character',
+    year: '2026',
+    info: 'This model was created as part of a college assignment. I used Blender to create the model and rig it, and Asesprite to create the textures.i also made a small animation of the character walking.',
+    modelSrc: './models/Isabelle.glb',
+    video: './images/modeling/0012-0060.mkv',
+    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/0012-0060.mkv', alt: '3D modeling project of Low Poly Meursault' },
+    images: [],
+  },
+  {
+    id: 'model-05',
+    category: 'modeling',
+    title: 'Cabin',
+    description:
+      'A simple 3D model of a cabin, created for a project.',
+    software: 'Blender, Asesprite.',
+    type: 'Character',
+    year: '2025',
+    info: 'This model was created as part of a project. I used Blender to create the model and Asesprite to create the textures.',
+    modelSrc: './models/Cabin.glb',
+    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/Cabin.png', alt: '3D modeling project of a cabin' },
+    images: [],
+  },
   // =========================
   // CHARACTER ART
   // =========================
@@ -291,17 +301,35 @@ function renderGrids() {
             aria-label="Open project: ${escapeAttr(project.title)}"
           >
             <div class="project-card__media">
-              ${createPlaceholderHTML({
-                label: cover.label || 'PROJECT IMAGE',
-                aspect: cover.aspect || 'portrait',
-                src: cover.src || '',
-                alt: cover.alt || project.title,
-                meta: hasRealImage(cover) ? '' : 'Add image path in src/js/gallery.js',
-              })}
-              <div class="project-card__overlay" aria-hidden="true">
-                <span class="project-card__open">Open Project <span class="project-card__open-arrow">&nearr;</span></span>
-              </div>
-            </div>
+  ${
+    project.video
+      ? `
+        <video
+          class="project-card__thumbnail-video"
+          src="${escapeAttr(project.video)}"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="${escapeAttr(project.title)} preview"
+        ></video>
+      `
+      : createPlaceholderHTML({
+          label: cover.label || 'PROJECT IMAGE',
+          aspect: cover.aspect || 'portrait',
+          src: cover.src || '',
+          alt: cover.alt || project.title,
+          meta: hasRealImage(cover) ? '' : 'Add image path in src/js/gallery.js',
+        })
+  }
+
+  <div class="project-card__overlay" aria-hidden="true">
+    <span class="project-card__open">
+      Open Project <span class="project-card__open-arrow">&nearr;</span>
+    </span>
+  </div>
+</div>
             <div class="project-card__body">
               <span class="project-card__index">${projectNumber(index)}</span>
               <div class="project-card__text">
@@ -434,44 +462,106 @@ function initModal() {
     infoEl.textContent = project.info || '—';
 
     // Build gallery: cover + detail images
-    const galleryItems = [];
-    if (project.cover) {
-      galleryItems.push({
-        ...project.cover,
-        caption: 'Main view / cover',
-      });
-    }
-    if (Array.isArray(project.images)) {
-      project.images.forEach((img, i) => {
-        galleryItems.push({
-          ...img,
-          caption: img.caption || `View ${String(i + 1).padStart(2, '0')}`,
-        });
-      });
-    }
+   
+// Build gallery
+gallery.innerHTML = '';
 
-    gallery.innerHTML = galleryItems
-      .map((item, index) => {
-        const wide = index === 0 && galleryItems.length > 1 ? ' modal__gallery-item--wide' : '';
-        return `
-          <figure class="modal__gallery-item${wide}">
-            ${createPlaceholderHTML({
-              label: item.label || 'PROJECT IMAGE',
-              aspect: index === 0 && galleryItems.length > 1 ? 'wide' : (item.aspect || 'landscape'),
-              src: item.src || '',
-              alt: item.alt || `${project.title} image ${index + 1}`,
-              meta: hasRealImage(item) ? '' : 'Replace by setting src in src/js/gallery.js',
-            })}
-            <figcaption class="modal__gallery-caption">
-              <span>FIG. ${String(index + 1).padStart(2, '0')}</span>
-              <span>${escapeHTML(item.caption || '')}</span>
-            </figcaption>
-          </figure>
-        `;
-      })
-      .join('');
+if (project.modelSrc) {
+  // 3D project: create viewer container
+  const viewerHost = document.createElement('div');
+
+  viewerHost.className = 'modal__3d-viewer-host';
+  viewerHost.id = 'portfolio-3d-host';
+
+  gallery.appendChild(viewerHost);
+
+  // Add optional detail images below the viewer
+  if (Array.isArray(project.images)) {
+    project.images.forEach((item, index) => {
+      const figure = document.createElement('figure');
+
+      figure.className = 'modal__gallery-item';
+
+      figure.innerHTML = `
+        ${createPlaceholderHTML({
+          label: item.label || 'PROJECT IMAGE',
+          aspect: item.aspect || 'landscape',
+          src: item.src || '',
+          alt: item.alt || `${project.title} image ${index + 1}`,
+          meta: hasRealImage(item) ? '' : '',
+        })}
+        <figcaption class="modal__gallery-caption">
+          <span>FIG. ${String(index + 1).padStart(2, '0')}</span>
+          <span>${escapeHTML(item.caption || '')}</span>
+        </figcaption>
+      `;
+
+      gallery.appendChild(figure);
+    });
+  }
+} else {
+  // Normal image-based project
+  const galleryItems = [];
+
+  if (project.cover) {
+    galleryItems.push({
+      ...project.cover,
+      caption: 'Main view / cover',
+    });
+  }
+
+  if (Array.isArray(project.images)) {
+    project.images.forEach((img, i) => {
+      galleryItems.push({
+        ...img,
+        caption: img.caption || `View ${String(i + 1).padStart(2, '0')}`,
+      });
+    });
+  }
+
+  gallery.innerHTML = galleryItems
+    .map((item, index) => {
+      const wide = index === 0 && galleryItems.length > 1
+        ? ' modal__gallery-item--wide'
+        : '';
+
+      return `
+        <figure class="modal__gallery-item${wide}">
+          ${createPlaceholderHTML({
+            label: item.label || 'PROJECT IMAGE',
+            aspect: index === 0 && galleryItems.length > 1
+              ? 'wide'
+              : (item.aspect || 'landscape'),
+            src: item.src || '',
+            alt: item.alt || `${project.title} image ${index + 1}`,
+            meta: hasRealImage(item)
+              ? ''
+              : 'Replace by setting src in src/js/gallery.js',
+          })}
+          <figcaption class="modal__gallery-caption">
+            <span>FIG. ${String(index + 1).padStart(2, '0')}</span>
+            <span>${escapeHTML(item.caption || '')}</span>
+          </figcaption>
+        </figure>
+      `;
+    })
+    .join('');
+}
+
 
     modal.classList.add('is-open');
+    if (project.modelSrc) {
+  const host = gallery.querySelector('#portfolio-3d-host');
+
+  document.dispatchEvent(
+    new CustomEvent('portfolio:3d-open', {
+      detail: {
+        host,
+        modelSrc: project.modelSrc,
+      },
+    })
+  );
+}
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
 
@@ -488,6 +578,7 @@ function initModal() {
   };
 
   const closeModal = () => {
+    document.dispatchEvent(new CustomEvent('portfolio:3d-close'));
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
@@ -505,7 +596,6 @@ function initModal() {
   document.addEventListener('click', (e) => {
     const card = e.target.closest('.project-card[data-project-id]');
     if (!card) return;
-
     const id = card.getAttribute('data-project-id');
     const project = PROJECTS.find((p) => p.id === id);
     if (project) openModal(project);

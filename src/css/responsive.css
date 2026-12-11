@@ -149,7 +149,7 @@
   .hero-title__line--second { font-size: clamp(44px, 13.5vw, 82px); }
   .hero-title__line--third { font-size: clamp(48px, 15vw, 90px); }
   .hero-intro { font-size: 18px; }
-  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .hero-actions { flex-direction: column; align-items: flex-end; }
   .hero-bottom { flex-direction: column; align-items: flex-start; }
 
   .interest-list { grid-template-columns: minmax(0, 1fr); }
@@ -202,4 +202,44 @@
   }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .scroll-indicator__dot { animation: none; display: none; }
+}
+
+@media (max-width: 760px) {
+  .project-list__item { grid-template-columns: 1fr; gap: 14px; }
+  .project-list__placeholder { min-height: 200px; }
+}
+
+/* ---------- Selected Works: slightly smaller project cards ---------- */
+.project-grid,
+.project-grid--mixed {
+  width: 85%;
+  margin-inline: auto;
+}
+
+.project-card__title {
+  font-size: 17px;
+}
+
+.project-card__meta {
+  font-size: 11px;
+}
+
+.project-card__body {
+  padding-top: 12px;
+}
+
+.mini-viewer {
+  min-height: 238px;
+}
+
+.project-card__media {
+  border-radius: 18px;
+}
+
+/* Keep cards from getting too narrow on mobile */
+@media (max-width: 700px) {
+  .project-grid,
+  .project-grid--mixed {
+    width: 100%;
+  }
 }
