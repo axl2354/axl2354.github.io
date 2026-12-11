@@ -219,4 +219,398 @@
             </div>
           </div>
         </div>
-              <!-- ==================== SKILLS ==================== -->
+              <!-- ==================== SKILLS ==================== -->      <!-- ==================== SKILLS ==================== -->
+      <section class="section section--skills layer layer--topsoil" id="skills" aria-labelledby="skills-heading">
+        <div class="section-inner">
+          <div class="section-header section-header--row">
+            <div class="section-header__left">
+              <p class="eyebrow">
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                <span class="eyebrow__text">A few things I enjoy</span>
+              </p>
+              <h2 class="section-title" id="skills-heading">
+                <span class="section-title__main">Skills</span>
+                <span class="section-title__serif">&amp; focus</span>
+              </h2>
+            </div>
+            <p class="section-header__note section-header__note--wide">
+              Areas of practice and creative focus.
+              <span class="muted">Edit this list to reflect your own tools and skills.</span>
+            </p>
+          </div>
+
+          <div class="skills-layout reveal">
+            <div class="skills-statement">
+              <p class="skills-statement__text">
+                Building visual worlds through
+                <span class="serif-italic">art, form,</span>
+                and interactive media.
+              </p>
+              <p class="skills-statement__note">Game art / creative practice</p>
+            </div>
+
+            <div class="skills-table" aria-label="Skills list">
+              <div class="skill-row">
+                <span class="skill-row__num">01</span>
+                <h3 class="skill-row__name">2D Art</h3>
+                <p class="skill-row__desc">Illustration, concept sketches, visual development.</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-row__num">02</span>
+                <h3 class="skill-row__name">3D Modeling</h3>
+                <p class="skill-row__desc">Props, environments, hard-surface and organic forms.</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-row__num">03</span>
+                <h3 class="skill-row__name">Character Art</h3>
+                <p class="skill-row__desc">Character design, sheets, and visual storytelling.</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-row__num">04</span>
+                <h3 class="skill-row__name">Animation</h3>
+                <p class="skill-row__desc">Motion, timing, and bringing assets to life.</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-row__num">05</span>
+                <h3 class="skill-row__name">Texturing</h3>
+                <p class="skill-row__desc">Materials, surface detail, and visual polish.</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-row__num">06</span>
+                <h3 class="skill-row__name">Game Development</h3>
+                <p class="skill-row__desc">Game technology, pipelines, and real-time assets.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="skills-footnote reveal">
+            <span class="note-marker" aria-hidden="true"></span>
+            Software and tools can be listed per project in the Selected Works section.
+          </p>
+        </div>
+        <div class="layer-transition layer-transition--topsoil" aria-hidden="true">
+          <svg class="layer-transition__svg" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+            <path d="M0,48 C140,20 260,10 420,34 C600,62 720,128 900,108 C1040,92 1200,20 1320,28 C1380,32 1420,44 1440,52 L1440,120 L0,120 Z" fill="var(--next-layer)"></path>
+          </svg>
+        </div>
+      </section>
+      <!-- ==================== SELECTED WORKS ==================== -->
+      <section class="section section--works layer layer--subsoil" id="works" aria-labelledby="works-heading">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-header__left">
+              <p class="eyebrow">
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                <span class="eyebrow__text">Things I've made</span>
+              </p>
+              <h2 class="section-title" id="works-heading">
+                <span class="section-title__main">Selected</span>
+                <span class="section-title__serif">works</span>
+              </h2>
+            </div>
+            <p class="section-header__note">
+              A small collection of projects and explorations.
+              <span class="muted">Replace placeholders with your own artwork.</span>
+            </p>
+          </div>
+
+          <div class="works-tabs" role="tablist" aria-label="Work categories">
+            <button class="works-tab is-active" role="tab" aria-selected="true" aria-controls="works-panel-modeling" id="tab-modeling" data-category="modeling">
+              <span class="works-tab__num">01</span>
+              <span class="works-tab__label">3D Modeling</span>
+              <span class="works-tab__count" id="count-modeling">0</span>
+            </button>
+            <button class="works-tab" role="tab" aria-selected="false" aria-controls="works-panel-character" id="tab-character" data-category="character" tabindex="-1">
+              <span class="works-tab__num">02</span>
+              <span class="works-tab__label">Character Art</span>
+              <span class="works-tab__count" id="count-character">0</span>
+            </button>
+            <button class="works-tab" role="tab" aria-selected="false" aria-controls="works-panel-other" id="tab-other" data-category="other" tabindex="-1">
+              <span class="works-tab__num">03</span>
+              <span class="works-tab__label">Other Artwork</span>
+              <span class="works-tab__count" id="count-other">0</span>
+            </button>
+          </div>
+
+          <div class="works-panels">
+            <div class="works-panel is-active" role="tabpanel" id="works-panel-modeling" aria-labelledby="tab-modeling" data-category="modeling">
+              <div class="works-panel__intro">
+                <p class="panel-index">3D creations</p>
+                <h3 class="panel-title">3D Modeling</h3>
+                <p class="panel-desc">Models, renders, props, and environments.</p>
+              </div>
+              <div class="project-grid" id="grid-modeling" aria-live="polite"></div>
+            </div>
+
+            <div class="works-panel" role="tabpanel" id="works-panel-character" aria-labelledby="tab-character" data-category="character" hidden>
+              <div class="works-panel__intro">
+                <p class="panel-index">Characters &amp; stories</p>
+                <h3 class="panel-title">Character Art</h3>
+                <p class="panel-desc">Character concepts, sheets, and illustrations.</p>
+              </div>
+              <div class="project-grid" id="grid-character" aria-live="polite"></div>
+            </div>
+
+            <div class="works-panel" role="tabpanel" id="works-panel-other" aria-labelledby="tab-other" data-category="other" hidden>
+              <div class="works-panel__intro">
+                <p class="panel-index">Experiments &amp; more</p>
+                <h3 class="panel-title">Other Artwork</h3>
+                <p class="panel-desc">Studies, experiments, and miscellaneous works.</p>
+              </div>
+              <div class="project-grid project-grid--mixed" id="grid-other" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="layer-transition layer-transition--subsoil" aria-hidden="true">
+          <svg class="layer-transition__svg" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+            <path d="M0,80 C160,110 320,120 480,96 C640,72 760,10 920,24 C1060,36 1200,100 1320,104 C1380,106 1420,96 1440,88 L1440,120 L0,120 Z" fill="var(--next-layer)"></path>
+          </svg>
+        </div>
+      </section>
+      <!-- ==================== 3D SHOWCASE ==================== -->
+      <section class="section section--showcase layer layer--bedrock" id="showcase" aria-labelledby="showcase-heading">
+        <div class="section-inner">
+          <div class="section-header section-header--row">
+            <div class="section-header__left">
+              <p class="eyebrow">
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                <span class="eyebrow__text">A little discovery</span>
+              </p>
+              <h2 class="section-title" id="showcase-heading">
+                <span class="section-title__main">3D</span>
+                <span class="section-title__serif">showcase</span>
+              </h2>
+            </div>
+            <p class="section-header__note section-header__note--wide">
+              An interactive viewer for 3D models. Drag to rotate, scroll to zoom.
+              <span class="muted">Load a local <code>.glb</code> or <code>.gltf</code> file to preview.</span>
+            </p>
+          </div>
+
+          <div class="showcase-layout reveal">
+            <div class="viewer-shell">
+              <div class="viewer-topbar">
+                <div class="viewer-topbar__left">
+                  <span class="viewer-tag">Live viewer</span>
+                  <span class="viewer-filename" id="viewer-filename">No model loaded</span>
+                </div>
+                <div class="viewer-topbar__right">
+                  <span class="viewer-status" id="viewer-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-text">Standby</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="viewer-stage" id="viewer-stage">
+                <canvas id="viewer-canvas" class="viewer-canvas" aria-label="3D model viewer" role="img"></canvas>
+
+                <div class="viewer-overlay" id="viewer-overlay">
+                  <div class="viewer-overlay__inner">
+                    <p class="placeholder__label">3D MODEL VIEWER</p>
+                    <p class="placeholder__sub">NO MODEL LOADED</p>
+                    <div class="viewer-overlay__instructions">
+                      <p>To display a model:</p>
+                      <ol>
+                        <li>Place a <code>.glb</code> or <code>.gltf</code> file in <code>public/models/</code>.</li>
+                        <li>Set the default path in <code>src/js/3d-showcase.js</code> <span class="muted">(MODEL_PATH)</span>, or</li>
+                        <li>Use the <strong>Load Model</strong> button below to pick a local file.</li>
+                      </ol>
+                    </div>
+                  </div>
+                  <span class="placeholder__corner placeholder__corner--tl" aria-hidden="true"></span>
+                  <span class="placeholder__corner placeholder__corner--br" aria-hidden="true"></span>
+                </div>
+
+                <div class="viewer-loading" id="viewer-loading" aria-live="polite">
+                  <div class="loading-indicator">
+                    <span class="loading-ring" aria-hidden="true"></span>
+                    <p class="loading-label">Loading model</p>
+                    <p class="loading-percent" id="viewer-percent">0%</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="viewer-controls">
+                <div class="viewer-controls__left">
+                  <label class="btn-secondary btn-file" for="model-file-input">
+                    <span>Load model</span>
+                    <input type="file" id="model-file-input" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" class="sr-only" />
+                  </label>
+                  <button type="button" class="btn-secondary" id="viewer-reset">Reset view</button>
+                </div>
+                <div class="viewer-controls__right">
+                  <label class="toggle" for="viewer-autorotate">
+                    <input type="checkbox" id="viewer-autorotate" checked />
+                    <span class="toggle__ui" aria-hidden="true"></span>
+                    <span class="toggle__label">Auto-rotate</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer-notes">
+              <div class="note-block">
+                <p class="note-block__label">Controls</p>
+                <ul class="note-list">
+                  <li><span class="note-key">Drag</span><span class="note-val">Rotate</span></li>
+                  <li><span class="note-key">Scroll</span><span class="note-val">Zoom</span></li>
+                  <li><span class="note-key">Right-drag</span><span class="note-val">Pan</span></li>
+                </ul>
+              </div>
+              <div class="note-block">
+                <p class="note-block__label">Supported formats</p>
+                <p class="note-block__text">.glb / .gltf</p>
+              </div>
+              <div class="note-block">
+                <p class="note-block__label">A small note</p>
+                <p class="note-block__text">This viewer runs locally in your browser. No model is uploaded anywhere.</p>
+              </div>
+              <div class="note-block note-block--accent">
+                <p class="note-block__label">Make it yours</p>
+                <p class="note-block__text">Add your own 3D model to make this space yours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="layer-transition layer-transition--bedrock" aria-hidden="true">
+          <svg class="layer-transition__svg" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+            <path d="M0,56 C180,88 300,118 460,100 C640,78 760,18 920,30 C1080,42 1220,96 1360,92 C1400,90 1425,84 1440,78 L1440,120 L0,120 Z" fill="var(--next-layer)"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================== CONTACT ==================== -->
+      <section class="section section--contact layer layer--deep" id="contact" aria-labelledby="contact-heading">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-header__left">
+              <p class="eyebrow">
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                <span class="eyebrow__text">The deepest layer</span>
+              </p>
+              <h2 class="section-title" id="contact-heading">
+                <span class="section-title__main">Let's</span>
+                <span class="section-title__serif">connect</span>
+              </h2>
+            </div>
+            <p class="section-header__note">
+              Links and contact details.
+              <span class="muted">Replace the placeholders below with your own.</span>
+            </p>
+          </div>
+
+          <div class="contact-layout reveal">
+            <div class="contact-intro">
+              <p class="contact-big">
+                Got a cool idea?
+                <span class="serif-italic">Let's make</span>
+                something awesome.
+              </p>
+            </div>
+
+            <div class="contact-links" aria-label="Contact links">
+              <div class="contact-row">
+                <span class="contact-row__label">Email</span>
+                <span class="contact-row__value">
+                  <a class="contact-link" href="mailto:your-email@example.com" id="contact-email">
+                    <span class="contact-link__text">your-email@example.com</span>
+                    <span class="contact-link__arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </span>
+                <span class="contact-row__note">[replace with your email]</span>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-row__label">Itch.io</span>
+                <span class="contact-row__value">
+                  <a class="contact-link" href="https://your-username.itch.io" target="_blank" rel="noopener noreferrer" id="contact-itch">
+                    <span class="contact-link__text">your-username.itch.io</span>
+                    <span class="contact-link__arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </span>
+                <span class="contact-row__note">[replace with your itch.io]</span>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-row__label">Other</span>
+                <span class="contact-row__value">
+                  <a class="contact-link" href="https://your-link-here.com" target="_blank" rel="noopener noreferrer" id="contact-other">
+                    <span class="contact-link__text">your-link-here.com</span>
+                    <span class="contact-link__arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </span>
+                <span class="contact-row__note">[ArtStation / Instagram / etc.]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <p class="footer-name">AXL RHENANDA FANANY</p>
+          <p class="footer-role">Game Artist / Game Technology Student</p>
+        </div>
+        <div class="footer-center">
+          <p class="footer-note">Made with curiosity. Artwork belongs to the artist.</p>
+        </div>
+        <div class="footer-right">
+          <a class="footer-top" href="#top" id="back-to-top">
+            <span>Back to top</span>
+            <span class="footer-top__arrow" aria-hidden="true">&uarr;</span>
+          </a>
+          <p class="footer-year">&copy; 2026</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== PROJECT MODAL ==================== -->
+    <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__backdrop" id="modal-backdrop"></div>
+      <div class="modal__panel" role="document">
+        <div class="modal__bar">
+          <p class="modal__bar-label">Project detail</p>
+          <button type="button" class="modal__close" id="modal-close" aria-label="Close project details">
+            <span aria-hidden="true">&times;</span>
+            <span class="modal__close-text">Close</span>
+          </button>
+        </div>
+
+        <div class="modal__content">
+          <div class="modal__header">
+            <p class="modal__category" id="modal-category">Category</p>
+            <h2 class="modal__title" id="modal-title">Project Title</h2>
+            <p class="modal__description" id="modal-description"></p>
+          </div>
+
+          <div class="modal__gallery" id="modal-gallery" aria-label="Project images">
+            <!-- Images / placeholders rendered by JS -->
+          </div>
+
+          <div class="modal__meta">
+            <div class="meta-block">
+              <p class="meta-block__label">Software</p>
+              <p class="meta-block__value" id="modal-software">—</p>
+            </div>
+            <div class="meta-block">
+              <p class="meta-block__label">Project type</p>
+              <p class="meta-block__value" id="modal-type">—</p>
+            </div>
+            <div class="meta-block">
+              <p class="meta-block__label">Year</p>
+              <p class="meta-block__value" id="modal-year">—</p>
+            </div>
+            <div class="meta-block meta-block--wide">
+              <p class="meta-block__label">Additional info</p>
+              <p class="meta-block__value" id="modal-info">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>
