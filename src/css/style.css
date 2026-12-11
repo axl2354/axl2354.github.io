@@ -95,10 +95,10 @@ code {
 }
 .muted { color: var(--ink-soft); }
 .serif-italic {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  color: #A86F5A;
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
+  color: #A8563D;
 }
 
 .skip-link {
@@ -380,15 +380,15 @@ input:focus-visible + .toggle__ui {
   font-size: clamp(52px, 8.8vw, 132px);
 }
 .hero-title__line--third {
-  font-size: clamp(54px, 9.2vw, 140px);
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-size: clamp(52px, 8.8vw, 132px);
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   color: #B86A4D;
   text-transform: none;
-  margin-top: 0.02em;
-  line-height: 0.95;
+  margin-top: 0.01em;
+  line-height: 0.9;
 }
 .hero-role {
   font-size: 15px;
@@ -710,11 +710,11 @@ input:focus-visible + .toggle__ui {
 .section-title__main { display: inline; }
 .section-title__serif {
   display: inline-block;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
   text-transform: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin-left: 0.12em;
   color: #A85E45;
 }
@@ -802,9 +802,9 @@ input:focus-visible + .toggle__ui {
   font-weight: 500;
 }
 .about-lead__name {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
   color: #A8563D;
 }
 
@@ -1371,7 +1371,7 @@ input:focus-visible + .toggle__ui {
   font-family: var(--display);
   font-weight: 700;
 }
-.skills-statement__text .serif-italic { color: #9A6C58; }
+.skills-statement__text .serif-italic { color: #A8563D; }
 .skills-statement__note {
   margin-top: 24px;
   font-size: 13px;
