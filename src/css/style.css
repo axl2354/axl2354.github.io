@@ -552,8 +552,8 @@ input:focus-visible + .toggle__ui {
 .layer--deep {
   background:
     radial-gradient(ellipse 45% 40% at 20% 15%, rgba(214, 173, 120, 0.08) 0%, rgba(214,173,120,0) 70%),
-    radial-gradient(ellipse 55% 55% at 80% 80%, rgba(69, 78, 99, 0.4) 0%, rgba(69,78,99,0) 72%),
-    linear-gradient(180deg, #7E849D 0%, #777D9A 42%, #656D8A 100%);
+    radial-gradient(ellipse 55% 55% at 80% 80%, rgba(69, 78, 99, 0.32) 0%, rgba(69,78,99,0) 72%),
+    linear-gradient(180deg, #7E849D 0%, #777D9A 38%, #5C657D 72%, #454E63 100%);
   color: #F6F3F4;
 }
 /* ---------- Placeholders ---------- */
