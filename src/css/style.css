@@ -54,7 +54,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink);
-  background: var(--warm-cream);
+  background: #454E63;
   overflow-x: hidden;
   min-width: 320px;
 }
