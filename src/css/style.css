@@ -1426,7 +1426,7 @@ input:focus-visible + .toggle__ui {
 
 /* ---------- Contact (Deep Earth) ---------- */
 .section--contact {
-  padding-bottom: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(20px, 3vw, 40px);
 }
 .contact-layout {
   display: grid;
@@ -1488,8 +1488,8 @@ input:focus-visible + .toggle__ui {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: 28px 0 40px;
-  background: #454E63;
+  padding: 10px 0 36px;
+  background: transparent;
   color: #ECEAEF;
 }
 .footer-inner {
