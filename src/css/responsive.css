@@ -205,7 +205,13 @@
 }
 
 @media (max-width: 760px) {
-  .project-list__item { grid-template-columns: 1fr; gap: 14px; }
+  .project-list__item,
+  .project-list__item:nth-child(even) { grid-template-columns: 1fr; gap: 14px; }
+  .project-list__item:nth-child(even) .project-list__thumb,
+  .project-list__item:nth-child(even) .project-list__body { order: initial; }
+  .project-list__item:nth-child(even) .project-list__body { text-align: left; justify-self: stretch; }
+  .project-list__item:nth-child(even) .project-list__desc { margin-left: 0; }
+  .project-list__item:nth-child(even) .project-list__link { justify-content: flex-start; }
   .project-list__placeholder { min-height: 200px; }
 }
 

@@ -29,7 +29,7 @@ const PROJECTS = [
     // Put your .glb/.gltf in public/models/ and set modelSrc (e.g. './models/my-model.glb')
     modelSrc: './models/Owl.glb',
     video: './images/modeling/Owl.mkv',
-    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/Owl.mp4', alt: '3D modeling project of Chef Owl' },
+    cover: { label: '3D MODEL', aspect: 'landscape', src: './images/modeling/Owl.mp4', alt: '3D modeling project of Chef Owl' },
     images: [],
   },
   {
@@ -60,7 +60,7 @@ const PROJECTS = [
     cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/LowPolyMeursault.png', alt: '3D modeling project of Low Poly Meursault' },
     images: [],
   },
-{
+  {
     id: 'model-04',
     category: 'modeling',
     title: 'Isabelle (Animal Crossing)',
@@ -72,7 +72,7 @@ const PROJECTS = [
     info: 'This model was created as part of a college assignment. I used Blender to create the model and rig it, and Asesprite to create the textures.i also made a small animation of the character walking.',
     modelSrc: './models/Isabelle.glb',
     video: './images/modeling/0012-0060.mkv',
-    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/0012-0060.mkv', alt: '3D modeling project of Low Poly Meursault' },
+    cover: { label: '3D MODEL', aspect: 'landscape', src: './images/modeling/0012-0060.mkv', alt: '3D modeling project of Low Poly Meursault' },
     images: [],
   },
   {
@@ -82,7 +82,7 @@ const PROJECTS = [
     description:
       'A simple 3D model of a cabin, created for a project.',
     software: 'Blender, Asesprite.',
-    type: 'Character',
+    type: 'Prop',
     year: '2025',
     info: 'This model was created as part of a project. I used Blender to create the model and Asesprite to create the textures.',
     modelSrc: './models/Cabin.glb',
@@ -95,43 +95,36 @@ const PROJECTS = [
   {
     id: 'char-01',
     category: 'character',
-    title: 'Character Project 01',
-    description:
-      '[Add a short description of this character. Who are they, what is the concept, and what was your design focus?]',
-    software: '[e.g. Photoshop, Clip Studio Paint, Procreate]',
-    type: '[e.g. Character Concept / Character Sheet]',
-    year: '[Year]',
-    info: '[Add any extra details: iterations, story, style notes, etc.]',
+    title: 'Miyabi',
+    description:'Fanart of Miyabi from the Zenless Zone Zero',
+    software: 'Magma',
+    type: 'Key art / Illustration',
+    year: '2026',
+    info: ' i did this to study a bit of foreshortening and anatomy. i also wanted to practice my digital painting skills.',
     cover: {
       label: 'CHARACTER ART',
-      aspect: 'portrait',
-      src: '',
-      alt: 'Character art project placeholder 01',
+      aspect: 'wide',
+      src: './images/character-art/Big Yabi.png',
+      alt: 'Character art of Miyabi from Zenless Zone Zero',
     },
-    images: [
-      { label: 'CHARACTER SHEET', aspect: 'landscape', src: '', alt: 'Character art project placeholder 01 - sheet' },
-      { label: 'CHARACTER DETAIL', aspect: 'square', src: '', alt: 'Character art project placeholder 01 - detail' },
-    ],
+    images: [],
   },
   {
     id: 'char-02',
     category: 'character',
-    title: 'Character Project 02',
-    description:
-      '[Add a short description of this character artwork or concept.]',
-    software: '[e.g. Photoshop, Blender]',
-    type: '[e.g. Illustration / Concept Art]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
+    title: 'Main Menu For Slimy Slimber',
+    description: 'The main menu for a game called Slimy Slimber, created as part of a college assignment.',
+    software: 'Aseprite.',
+    type: 'Game Art / UI',
+    year: '2026',
+    info: 'Has parallax in the engine, so I had to separate the layers.',
     cover: {
-      label: 'CHARACTER ART',
-      aspect: 'portrait',
-      src: '',
-      alt: 'Character art project placeholder 02',
+      label: 'UI ART',
+      aspect: 'landscape',
+      src: './images/character-art/Main Menu.png',
+      alt: 'Main menu for Slimy Slimber',
     },
-    images: [
-      { label: 'CHARACTER ART', aspect: 'landscape', src: '', alt: 'Character art project placeholder 02 - view 1' },
-    ],
+    images: [],
   },
   {
     id: 'char-03',
@@ -301,9 +294,8 @@ function renderGrids() {
             aria-label="Open project: ${escapeAttr(project.title)}"
           >
             <div class="project-card__media">
-  ${
-    project.video
-      ? `
+  ${project.video
+            ? `
         <video
           class="project-card__thumbnail-video"
           src="${escapeAttr(project.video)}"
@@ -315,14 +307,14 @@ function renderGrids() {
           aria-label="${escapeAttr(project.title)} preview"
         ></video>
       `
-      : createPlaceholderHTML({
-          label: cover.label || 'PROJECT IMAGE',
-          aspect: cover.aspect || 'portrait',
-          src: cover.src || '',
-          alt: cover.alt || project.title,
-          meta: hasRealImage(cover) ? '' : 'Add image path in src/js/gallery.js',
-        })
-  }
+            : createPlaceholderHTML({
+              label: cover.label || 'PROJECT IMAGE',
+              aspect: cover.aspect || 'portrait',
+              src: cover.src || '',
+              alt: cover.alt || project.title,
+              meta: hasRealImage(cover) ? '' : 'Add image path in src/js/gallery.js',
+            })
+          }
 
   <div class="project-card__overlay" aria-hidden="true">
     <span class="project-card__open">
@@ -462,70 +454,70 @@ function initModal() {
     infoEl.textContent = project.info || '—';
 
     // Build gallery: cover + detail images
-   
-// Build gallery
-gallery.innerHTML = '';
 
-if (project.modelSrc) {
-  // 3D project: create viewer container
-  const viewerHost = document.createElement('div');
+    // Build gallery
+    gallery.innerHTML = '';
 
-  viewerHost.className = 'modal__3d-viewer-host';
-  viewerHost.id = 'portfolio-3d-host';
+    if (project.modelSrc) {
+      // 3D project: create viewer container
+      const viewerHost = document.createElement('div');
 
-  gallery.appendChild(viewerHost);
+      viewerHost.className = 'modal__3d-viewer-host';
+      viewerHost.id = 'portfolio-3d-host';
 
-  // Add optional detail images below the viewer
-  if (Array.isArray(project.images)) {
-    project.images.forEach((item, index) => {
-      const figure = document.createElement('figure');
+      gallery.appendChild(viewerHost);
 
-      figure.className = 'modal__gallery-item';
+      // Add optional detail images below the viewer
+      if (Array.isArray(project.images)) {
+        project.images.forEach((item, index) => {
+          const figure = document.createElement('figure');
 
-      figure.innerHTML = `
+          figure.className = 'modal__gallery-item';
+
+          figure.innerHTML = `
         ${createPlaceholderHTML({
-          label: item.label || 'PROJECT IMAGE',
-          aspect: item.aspect || 'landscape',
-          src: item.src || '',
-          alt: item.alt || `${project.title} image ${index + 1}`,
-          meta: hasRealImage(item) ? '' : '',
-        })}
+            label: item.label || 'PROJECT IMAGE',
+            aspect: item.aspect || 'landscape',
+            src: item.src || '',
+            alt: item.alt || `${project.title} image ${index + 1}`,
+            meta: hasRealImage(item) ? '' : '',
+          })}
         <figcaption class="modal__gallery-caption">
           <span>FIG. ${String(index + 1).padStart(2, '0')}</span>
           <span>${escapeHTML(item.caption || '')}</span>
         </figcaption>
       `;
 
-      gallery.appendChild(figure);
-    });
-  }
-} else {
-  // Normal image-based project
-  const galleryItems = [];
+          gallery.appendChild(figure);
+        });
+      }
+    } else {
+      // Normal image-based project
+      const galleryItems = [];
 
-  if (project.cover) {
-    galleryItems.push({
-      ...project.cover,
-      caption: 'Main view / cover',
-    });
-  }
+      if (project.cover) {
+        galleryItems.push({
+          ...project.cover,
+          caption: 'Main view / cover',
+        });
+      }
 
-  if (Array.isArray(project.images)) {
-    project.images.forEach((img, i) => {
-      galleryItems.push({
-        ...img,
-        caption: img.caption || `View ${String(i + 1).padStart(2, '0')}`,
-      });
-    });
-  }
+      if (Array.isArray(project.images)) {
+        project.images.forEach((img, i) => {
+          galleryItems.push({
+            ...img,
+            caption: img.caption || `View ${String(i + 1).padStart(2, '0')}`,
+          });
+        });
+      }
 
-  gallery.innerHTML = galleryItems
-    .map((item, index) => {
-      const wide = index === 0 && galleryItems.length > 1
-        ? ' modal__gallery-item--wide'
-        : '';
+      gallery.innerHTML = galleryItems
+        .map((item, index) => {
+          const wide = index === 0 && galleryItems.length > 1
+            ? ' modal__gallery-item--wide'
+            : '';
 
-      return `
+          return `
         <figure class="modal__gallery-item${wide}">
           ${createPlaceholderHTML({
             label: item.label || 'PROJECT IMAGE',
@@ -544,24 +536,24 @@ if (project.modelSrc) {
           </figcaption>
         </figure>
       `;
-    })
-    .join('');
-}
+        })
+        .join('');
+    }
 
 
     modal.classList.add('is-open');
     if (project.modelSrc) {
-  const host = gallery.querySelector('#portfolio-3d-host');
+      const host = gallery.querySelector('#portfolio-3d-host');
 
-  document.dispatchEvent(
-    new CustomEvent('portfolio:3d-open', {
-      detail: {
-        host,
-        modelSrc: project.modelSrc,
-      },
-    })
-  );
-}
+      document.dispatchEvent(
+        new CustomEvent('portfolio:3d-open', {
+          detail: {
+            host,
+            modelSrc: project.modelSrc,
+          },
+        })
+      );
+    }
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
 
