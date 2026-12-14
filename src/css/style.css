@@ -1019,8 +1019,12 @@ input:focus-visible + .toggle__ui {
 }
 /* Compact cards (aspect: 'small') hug the small image instead of showing
    a wide empty media box beside it. */
-.project-card__media:has(.placeholder--project-small) {
+.project-card:has(.placeholder--project-small) {
   width: min(100%, 320px);
+  justify-self: start;
+}
+.project-card__media:has(.placeholder--project-small) {
+  width: 100%;
 }
 
 .project-card__media {

@@ -166,7 +166,6 @@ const PROJECTS = [
   {
     id: 'char-04',
     category: 'character',
-      aspect: 'small',
     title: 'Capote',
     description: 'Sprites and tilemap for a college assignment.',
     software: 'aseprite.',
@@ -175,6 +174,7 @@ const PROJECTS = [
     info: 'i had to put everything in unity and play it there.',
     cover: {
       label: 'CHARACTER ART',
+      aspect: 'small',
       src: './images/character-art/Capote/Capote anim full.gif',
       alt: 'Capote character art',
     },
