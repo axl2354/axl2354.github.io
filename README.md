@@ -152,7 +152,7 @@ For each project you can edit:
 
 Notes:
 - Keep `src: ''` to show a placeholder.
-- Supported aspect values: `portrait`, `landscape`, `square`, `wide`.
+- Supported aspect values: `portrait`, `landscape`, `square`, `wide`, `small`.
 - Categories are: `modeling`, `character`, `other`.
 
 ## Add 3D Models (.glb / .gltf)

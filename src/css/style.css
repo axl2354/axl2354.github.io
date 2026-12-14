@@ -339,7 +339,7 @@ input:focus-visible + .toggle__ui {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(270deg, rgba(244, 235, 221, 0.88) 0%, rgba(244, 235, 221, 0.70) 28%, rgba(244, 235, 221, 0.18) 62%, rgba(244, 235, 221, 0.06) 100%),
+    linear-gradient(270deg, rgba(244, 235, 221, 0.88) 0%, rgba(244, 235, 221, 0.78) 46%, rgba(244, 235, 221, 0.22) 76%, rgba(244, 235, 221, 0.06) 100%),
     linear-gradient(180deg, rgba(157, 187, 118, 0.10) 0%, rgba(244, 235, 221, 0.0) 35%, rgba(85, 68, 61, 0.10) 100%);
   pointer-events: none;
 }
@@ -632,6 +632,12 @@ input:focus-visible + .toggle__ui {
 .placeholder--project-landscape { aspect-ratio: 4 / 3; }
 .placeholder--project-square { aspect-ratio: 1 / 1; }
 .placeholder--project-wide { aspect-ratio: 16 / 10; }
+.placeholder--project-small {
+  aspect-ratio: 1 / 1;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .placeholder.has-image {
   background: #CFC6B6;
@@ -1011,6 +1017,12 @@ input:focus-visible + .toggle__ui {
   width: 100%;
   color: inherit;
 }
+/* Compact cards (aspect: 'small') hug the small image instead of showing
+   a wide empty media box beside it. */
+.project-card__media:has(.placeholder--project-small) {
+  width: min(100%, 320px);
+}
+
 .project-card__media {
   position: relative;
   overflow: hidden;
@@ -1634,7 +1646,7 @@ input:focus-visible + .toggle__ui {
   align-items: start;
 }
 .modal__gallery-item { min-width: 0; }
-.modal__gallery-item--wide { grid-column: span 2; }
+.modal__gallery-item--wide { grid-column: 1 / -1; }
 .modal__gallery .placeholder { border-radius: 18px; }
 .modal__gallery .placeholder.has-image {
   aspect-ratio: auto;
@@ -1649,6 +1661,54 @@ input:focus-visible + .toggle__ui {
   display: block;
 }
 .modal__gallery .placeholder.has-image .placeholder__inner { display: none; }
+.modal__gallery:empty { display: none; }
+
+/* ---------- Modal audio player ---------- */
+.modal__audio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.modal__audio[hidden] { display: none; }
+.audio-track {
+  padding: 14px 16px;
+  border: 1px solid rgba(90, 82, 72, 0.18);
+  border-radius: 14px;
+  background: rgba(90, 82, 72, 0.04);
+}
+.audio-track__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+.audio-track__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #3F352D;
+}
+.audio-track__note {
+  margin: 0;
+  font-size: 12px;
+  color: #7A6858;
+}
+.audio-track__player {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+.audio-track__placeholder {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #7A6858;
+}
+.audio-track__placeholder code { font-size: 11px; }
 .modal__gallery-caption {
   margin-top: 10px;
   display: flex;

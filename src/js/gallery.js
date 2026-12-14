@@ -7,7 +7,10 @@
  * 3. Add your images to /public/images/<category>/ and set the `src` field.
  *    Example: src: './images/modeling/my-render.jpg'
  * 4. To add more images to a project, add more objects to the `images` array.
- * 5. To add a new project, copy an existing project object and edit it.
+ * 5. To add music/audio, add objects to the `audio` array:
+ *    audio: [{ title: 'Track 01', src: './audio/my-track.mp3', note: 'optional' }]
+ *    (Put audio files in /public/audio/)
+ * 6. To add a new project, copy an existing project object and edit it.
  *
  * NOTE: Keep `src` as an empty string ('') to show a placeholder box.
  */
@@ -57,7 +60,7 @@ const PROJECTS = [
     year: '2025',
     info: 'Used crashsune academy for tutorials. i used Asesprite to make the textures and blender to make the model and rig it.',
     modelSrc: './models/LowPolyMeursault3.glb',
-    cover: { label: '3D MODEL', aspect: 'portrait', src: './images/modeling/LowPolyMeursault.png', alt: '3D modeling project of Low Poly Meursault' },
+    cover: { label: '3D MODEL', aspect: 'small', src: './images/modeling/LowPolyMeursault.png', alt: '3D modeling project of Low Poly Meursault' },
     images: [],
   },
   {
@@ -100,7 +103,7 @@ const PROJECTS = [
     software: 'Magma',
     type: 'Key art / Illustration',
     year: '2026',
-    info: ' i did this to study a bit of foreshortening and anatomy. i also wanted to practice my digital painting skills.',
+    info: ' i did this to study a bit of foreshortening and anatomy. i also wanted to practice my digital painting skills. probably my best piece.',
     cover: {
       label: 'CHARACTER ART',
       aspect: 'wide',
@@ -112,38 +115,91 @@ const PROJECTS = [
   {
     id: 'char-02',
     category: 'character',
-    title: 'Main Menu For Slimy Slimber',
-    description: 'The main menu for a game called Slimy Slimber, created as part of a college assignment.',
-    software: 'Aseprite.',
-    type: 'Game Art / UI',
+    title: 'Kakikan',
+    description:
+      'Characters and animations from the game Kakikan, created as part of a game jam',
+    software: 'Medibang',
+    type: 'Character Art / Game Art',
     year: '2026',
-    info: 'Has parallax in the engine, so I had to separate the layers.',
+    info: 'made it for a 3 day game jam, i made the characters and animations for the game. i also did the music. was very fun to make because i had a lot of freedom.',
     cover: {
-      label: 'UI ART',
-      aspect: 'landscape',
-      src: './images/character-art/Main Menu.png',
-      alt: 'Main menu for Slimy Slimber',
+      label: 'CHARACTER ART',
+      aspect: 'square',
+      src: './images/character-art/Kakikan/Fish_Walk2.png',
+      alt: 'Kakikan character art',
     },
-    images: [],
+    images: [
+      { label: 'SWIM ANIMATION', aspect: 'square', src: './images/character-art/Kakikan/fish_swim.gif', alt: 'Kakikan swim animation' },
+      { label: 'WALK ANIMATION', aspect: 'square', src: './images/character-art/Kakikan/fish_walk.gif', alt: 'Kakikan walk animation' },
+      { label: 'CHARACTER ART', aspect: 'square', src: './images/character-art/Kakikan/Jelly1.png', alt: 'Kakikan jelly character' },
+      { label: 'CHARACTER ART', aspect: 'square', src: './images/character-art/Kakikan/Puff.png', alt: 'Kakikan puff character' },
+      { label: 'CHARACTER ART', aspect: 'square', src: './images/character-art/Kakikan/Swordfish.png', alt: 'Kakikan swordfish character' },
+    ],
   },
   {
     id: 'char-03',
     category: 'character',
-    title: 'Character Project 03',
+    title: 'Rocco and the haunted forest',
     description:
-      '[Add a short description of this character artwork. Replace this with your own project details.]',
-    software: '[e.g. Clip Studio Paint]',
-    type: '[e.g. Character Design]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
+      'character designs for a game called Rocco and the haunted forest, created as part of a college assignment.',
+    software: 'medibang',
+    type: 'Character Design',
+    year: '2026',
+    info: 'This project involved creating character designs for a game concept. I designed the main character, Rocco, and several all enemies, as well as the haunted forest environment. The goal was to guide the team on the visual style and animation of each character.',
     cover: {
-      label: 'CHARACTER ART',
-      aspect: 'portrait',
-      src: '',
-      alt: 'Character art project placeholder 03',
+      label: 'CHARACTER SHEET',
+      aspect: 'square',
+      src: './images/character-art/Rocco/Rocco stuff.png',
+      alt: 'Rocco and the haunted forest character sheet',
     },
     images: [
-      { label: 'CHARACTER ART', aspect: 'portrait', src: '', alt: 'Character art project placeholder 03 - view 1' },
+      { label: 'CHARACTER ART', aspect: 'landscape', src: './images/character-art/Rocco/Screenshot 2026-12-14 044033.png', alt: 'Rocco and the haunted forest artwork 01' },
+      { label: 'CHARACTER ART', aspect: 'portrait', src: './images/character-art/Rocco/Screenshot 2026-12-14 044047.png', alt: 'Rocco and the haunted forest artwork 02' },
+      { label: 'CHARACTER ART', aspect: 'square', src: './images/character-art/Rocco/Screenshot 2026-12-14 044053.png', alt: 'Rocco and the haunted forest artwork 03' },
+      { label: 'CHARACTER ART', aspect: 'portrait', src: './images/character-art/Rocco/Screenshot 2026-12-14 044056.png', alt: 'Rocco and the haunted forest artwork 04' },
+      { label: 'CHARACTER ART', aspect: 'landscape', src: './images/character-art/Rocco/Screenshot 2026-12-14 044106.png', alt: 'Rocco and the haunted forest artwork 05' },
+      { label: 'CHARACTER ART', aspect: 'portrait', src: './images/character-art/Rocco/Screenshot 2026-12-14 044112.png', alt: 'Rocco and the haunted forest artwork 06' },
+      { label: 'CHARACTER ART', aspect: 'landscape', src: './images/character-art/Rocco/Screenshot 2026-12-14 044117.png', alt: 'Rocco and the haunted forest artwork 07' },
+      { label: 'CHARACTER ART', aspect: 'landscape', src: './images/character-art/Rocco/Screenshot 2026-12-14 044122.png', alt: 'Rocco and the haunted forest artwork 08' },
+    ],
+  },
+  {
+    id: 'char-04',
+    category: 'character',
+      aspect: 'small',
+    title: 'Capote',
+    description: 'Sprites and tilemap for a college assignment.',
+    software: 'aseprite.',
+    type: 'Character Art / Game Art',
+    year: '2026',
+    info: 'i had to put everything in unity and play it there.',
+    cover: {
+      label: 'CHARACTER ART',
+      src: './images/character-art/Capote/Capote anim full.gif',
+      alt: 'Capote character art',
+    },
+    images: [
+      { label: 'ANIMATION', aspect: 'square', src: './images/character-art/Capote/Capote BG.png', alt: 'Capote animation' },
+      { label: 'TILEMAP', aspect: 'square', src: './images/character-art/Capote/Capote tilemap.png', alt: 'Capote tilemap' },
+    ],
+  },
+  {
+    id: 'char-05',
+    category: 'character',
+    title: 'Menial Tasks',
+    description: 'A "splash art" style illustration of an original character doing menial tasks, created as a personal project.',
+    software: 'magma',
+    type: 'Character Art / Illustration',
+    year: '2026',
+    info: 'i made this to try rendering whole art pieces, so more focus on the framing and composition of the piece. i tried to do a relaxed pose and a skewed prespective to make it more dynamic. very proud of how this one turned out.',
+    cover: {
+      label: 'CHARACTER ART',
+      aspect: 'landscape',
+      src: './images/character-art/Menial Tasks.png',
+      alt: 'Menial Tasks artwork',
+    },
+    images: [
+      { label: 'CHARACTER ART', aspect: 'Wide', src: './images/character-art/OC 1.png', alt: 'the sketch' },
     ],
   },
 
@@ -153,61 +209,118 @@ const PROJECTS = [
   {
     id: 'other-01',
     category: 'other',
-    title: 'Artwork / Study 01',
-    description:
-      '[Add a short description of this artwork. It can be a study, experiment, illustration, or anything else.]',
-    software: '[e.g. Photoshop / Procreate / Blender]',
-    type: '[e.g. Illustration / Study / Experiment]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
+    title: 'Textures',
+    description: 'Bunch of textures for 3d models.',
+    software: '[aseprite, blender, medibang]',
+    type: 'Texture Art',
+    year: '2026',
+    info: '',
     cover: {
-      label: 'ARTWORK PLACEHOLDER',
-      aspect: 'landscape',
-      src: '',
-      alt: 'Other artwork placeholder 01',
+      label: 'TEXTURE',
+      aspect: 'square',
+      src: './images/other-artwork/Textures/Isabelle.png',
+      alt: 'Isabelle texture',
     },
     images: [
-      { label: 'ARTWORK PLACEHOLDER', aspect: 'landscape', src: '', alt: 'Other artwork placeholder 01 - view 1' },
+      { label: 'TEXTURE', aspect: 'square', src: './images/other-artwork/Textures/Chicken Texture.png', alt: 'Chicken texture' },
+      { label: 'TEXTURE', aspect: 'square', src: './images/other-artwork/Textures/House.png', alt: 'House texture' },
+      { label: 'TEXTURE', aspect: 'square', src: './images/other-artwork/Textures/Owl0.png', alt: 'Owl texture' },
+      { label: 'TEXTURE', aspect: 'wide', src: './images/other-artwork/Textures/shirttexturecolor4.png', alt: 'Shirt texture' },
+      { label: 'TEXTURE', aspect: 'square', src: './images/other-artwork/Textures/Texture.png', alt: 'Texture' },
+      { label: 'TEXTURE', aspect: 'square', src: './images/other-artwork/Textures/Wall.png', alt: 'Wall texture' },
     ],
   },
   {
     id: 'other-02',
     category: 'other',
-    title: 'Artwork / Study 02',
-    description:
-      '[Add a short description of this artwork or visual study.]',
-    software: '[e.g. Photoshop]',
-    type: '[e.g. Study]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
+    title: 'Music',
+    description: 'Music made for a bunch of games and personal projects.',
+    software: 'FL Studio.',
+    type: 'Music / Audio',
+    year: '2026',
+    info: 'just a buncha music, i started a doing music a year ago so its kinda doodoo butt.',
     cover: {
-      label: 'ARTWORK PLACEHOLDER',
-      aspect: 'portrait',
-      src: '',
-      alt: 'Other artwork placeholder 02',
+      label: 'My Music',
+      aspect: 'square',
+      src: './images/other-artwork/Talk Sprite.png',
+      alt: 'Music project placeholder',
     },
-    images: [
-      { label: 'ARTWORK PLACEHOLDER', aspect: 'portrait', src: '', alt: 'Other artwork placeholder 02 - view 1' },
+    images: [],
+    audio: [
+      { title: 'Hospital', src: './audio/Menu.mp3', note: 'From Crazy Doctor Mayhem' },
+      { title: 'Rave at the heart op', src: './audio/Run.mp3', note: 'From Crazy Doctor Mayhem' },
+      { title: 'Beach for legs', src: './audio/Water.mp3', note: 'From Kakikan' },
+      { title: 'i gotta go quick my mom is coming', src: './audio/Gameplay.mp3', note: 'From Bersihin Rumah' },
+      { title: 'Farms and cannons', src: './audio/Farm.mp3', note: 'From Cannonimals' },
+      { title: 'Regret in 30 seconds', src: './audio/Regret in 30 seconds.mp3', note: 'From Memoria Loop' },
+      { title: 'Main Menu 2', src: './audio/Main Menu 2.mp3', note: 'From Nasi Kotak Jumat Berkah' },
+      { title: 'Fight', src: './audio/TopDownFigther.ogg', note: 'From EGO' },
     ],
   },
   {
     id: 'other-03',
     category: 'other',
-    title: 'Artwork / Study 03',
-    description:
-      '[Add a short description of this artwork. Replace with your own work and details.]',
-    software: '[e.g. Any software]',
-    type: '[e.g. Personal Work]',
-    year: '[Year]',
-    info: '[Add any extra details about this project.]',
+    title: 'Main Menu For Slimy Slimber',
+    description: 'The main menu for a game called Slimy Slimber, created as part of a college assignment.',
+    software: 'Aseprite.',
+    type: 'Game Art / UI',
+    year: '2026',
+    info: 'Has parallax in the engine, so I had to separate the layers.',
     cover: {
-      label: 'ARTWORK PLACEHOLDER',
-      aspect: 'square',
-      src: '',
-      alt: 'Other artwork placeholder 03',
+      label: 'UI ART',
+      aspect: 'landscape',
+      src: './images/other-artwork/Main Menu.png',
+      alt: 'Main menu for Slimy Slimber',
+    },
+    images: [],
+  },
+  {
+    id: 'other-04',
+    category: 'other',
+    title: 'Rocco backstory',
+    description:
+      'a comic sketch for the backstory of Rocco, created as part of a college assignment.',
+    software: 'magma',
+    type: 'comic sketch',
+    year: '2026',
+    info: 'made this comic for the backstory of Rocco, the main character of my college assignment. i made it to give more context to the character and the story in the game.',
+    cover: {
+      label: 'Rocco backstory comic',
+      aspect: 'wide',
+      src: './images/other-artwork/Rocco/Rocco.png',
+      alt: 'Rocco backstory comic page 1',
     },
     images: [
-      { label: 'ARTWORK PLACEHOLDER', aspect: 'square', src: '', alt: 'Other artwork placeholder 03 - view 1' },
+      { label: 'COMIC PAGE', aspect: 'landscape', src: './images/other-artwork/Rocco/Rocco2.png', alt: 'Rocco backstory comic page 2' },
+      { label: 'COMIC PAGE', aspect: 'landscape', src: './images/other-artwork/Rocco/Rocco3.png', alt: 'Rocco backstory comic page 3' },
+      { label: 'COMIC PAGE', aspect: 'landscape', src: './images/other-artwork/Rocco/Rocco4.png', alt: 'Rocco backstory comic page 4' },
+      { label: 'COMIC PAGE', aspect: 'landscape', src: './images/other-artwork/Rocco/Rocco5.png', alt: 'Rocco backstory comic page 5' },
+    ],
+  },
+  {
+    id: 'other-05',
+    category: 'other',
+    title: 'Memoria Loop Cutscenes ',
+    description:
+      'CONTENT WARNING: BULLYING, SUICIDE. Cutscenes for a game called Memoria Loop, created as part of a game jam.',
+    software: 'medibang',
+    type: 'Cutscenes / Game Art',
+    year: '2026',
+    info: 'made these cutscenes for a 3 day game jam, i made the characters and backgrounds. Its a very emotional and dark game. i also did the music.',
+    cover: {
+      label: 'CUTSCENE',
+      aspect: 'wide',
+      src: './images/other-artwork/Memoria Loop/Roof.png',
+      alt: 'Memoria Loop cutscene - roof',
+    },
+    images: [
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Book.png', alt: 'Memoria Loop cutscene - book' },
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Book Camera.png', alt: 'Memoria Loop cutscene - book camera' },
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Table.png', alt: 'Memoria Loop cutscene - table' },
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Locker.png', alt: 'Memoria Loop cutscene - locker' },
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Blackmail.png', alt: 'Memoria Loop cutscene - blackmail' },
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Pet.png', alt: 'Memoria Loop cutscene - pet' },
+      { label: 'CUTSCENE', aspect: 'wide', src: './images/other-artwork/Memoria Loop/Roof 2.png', alt: 'Memoria Loop cutscene - roof 2' },
     ],
   },
 ];
@@ -223,6 +336,7 @@ function aspectClass(aspect) {
     landscape: 'placeholder--project-landscape',
     square: 'placeholder--project-square',
     wide: 'placeholder--project-wide',
+    small: 'placeholder--project-small',
   };
   return map[aspect] || 'placeholder--project';
 }
@@ -541,6 +655,34 @@ function initModal() {
     }
 
 
+    // Build audio tracks (optional)
+    const audioEl = document.getElementById('modal-audio');
+    if (audioEl) {
+      const tracks = Array.isArray(project.audio) ? project.audio : [];
+      if (tracks.length) {
+        audioEl.hidden = false;
+        audioEl.innerHTML = tracks
+          .map((track, index) => {
+            const hasAudio = typeof track.src === 'string' && track.src.trim().length > 0;
+            return `
+              <div class="audio-track">
+                <div class="audio-track__head">
+                  <p class="audio-track__title">${escapeHTML(track.title || `Track ${String(index + 1).padStart(2, '0')}`)}</p>
+                  ${track.note ? `<p class="audio-track__note">${escapeHTML(track.note)}</p>` : ''}
+                </div>
+                ${hasAudio
+                  ? `<audio class="audio-track__player" controls preload="metadata" src="${escapeAttr(track.src)}"></audio>`
+                  : `<p class="audio-track__placeholder">Add your audio file to <code>public/audio/</code> and set <code>src</code> for this track in <code>src/js/gallery.js</code>.</p>`}
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        audioEl.hidden = true;
+        audioEl.innerHTML = '';
+      }
+    }
+
     modal.classList.add('is-open');
     if (project.modelSrc) {
       const host = gallery.querySelector('#portfolio-3d-host');
@@ -571,6 +713,8 @@ function initModal() {
 
   const closeModal = () => {
     document.dispatchEvent(new CustomEvent('portfolio:3d-close'));
+    // Stop any playing audio when the modal closes
+    modal.querySelectorAll('audio').forEach((el) => el.pause());
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
