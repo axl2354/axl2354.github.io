@@ -211,7 +211,7 @@ const PROJECTS = [
     category: 'other',
     title: 'Textures',
     description: 'Bunch of textures for 3d models.',
-    software: '[aseprite, blender, medibang]',
+    software: 'aseprite, blender',
     type: 'Texture Art',
     year: '2026',
     info: '',
